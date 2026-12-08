@@ -1,6 +1,7 @@
 #include "movegen.h"
 #include "attacks.h"
 #include "core/movelist.h"
+#include "uci/uci.h"
 
 void getQuietMoves(const Board& board, MoveList& moves) {
     if (multipleActiveBits(board.getCheckersMask())) {
@@ -321,19 +322,37 @@ void addLegalKingMoves(MoveList& moves, const Board& board, MoveFlag move_flag) 
     BitBoard occ = board.getOcc(BOTH);
     BitBoard xstm_threats = board.getThreatenedByXSTM();
 
-    if (stm == WHITE) {
-        if (castling_rights & WHITE_KS && !((xstm_threats & castling.threat[0]) | (occ & castling.occ[0]))) {
-            moves.emplace_back(GenerateMove(castling.kstart[0], castling.rstart[0], WHITE_KING, CASTLE_FLAG));
-        }
-        if (castling_rights & WHITE_QS && !((xstm_threats & castling.threat[1]) | (occ & castling.occ[1]))) {
-            moves.emplace_back(GenerateMove(castling.kstart[0], castling.rstart[1], WHITE_KING, CASTLE_FLAG));
+    if (c960) {
+        if (stm == WHITE) {
+            if (castling_rights & WHITE_KS && !((xstm_threats & castling.threat[0]) | (occ & castling.occ[0]))) {
+                moves.emplace_back(GenerateMove(castling.kstart[0], castling.rstart[0], WHITE_KING, CASTLE_FLAG));
+            }
+            if (castling_rights & WHITE_QS && !((xstm_threats & castling.threat[1]) | (occ & castling.occ[1]))) {
+                moves.emplace_back(GenerateMove(castling.kstart[0], castling.rstart[1], WHITE_KING, CASTLE_FLAG));
+            }
+        } else {
+            if (castling_rights & BLACK_KS && !((xstm_threats & castling.threat[2]) | (occ & castling.occ[2]))) {
+                moves.emplace_back(GenerateMove(castling.kstart[1], castling.rstart[2], BLACK_KING, CASTLE_FLAG));
+            }
+            if (castling_rights & BLACK_QS && !((xstm_threats & castling.threat[3]) | (occ & castling.occ[3]))) {
+                moves.emplace_back(GenerateMove(castling.kstart[1], castling.rstart[3], BLACK_KING, CASTLE_FLAG));
+            }
         }
     } else {
-        if (castling_rights & BLACK_KS && !((xstm_threats & castling.threat[2]) | (occ & castling.occ[2]))) {
-            moves.emplace_back(GenerateMove(castling.kstart[1], castling.rstart[2], BLACK_KING, CASTLE_FLAG));
-        }
-        if (castling_rights & BLACK_QS && !((xstm_threats & castling.threat[3]) | (occ & castling.occ[3]))) {
-            moves.emplace_back(GenerateMove(castling.kstart[1], castling.rstart[3], BLACK_KING, CASTLE_FLAG));
+        if (stm == WHITE) {
+            if (castling_rights & WHITE_KS && !((xstm_threats & castling.threat[0]) | (occ & castling.occ[0]))) {
+                moves.emplace_back(GenerateMove(E1, G1, WHITE_KING, CASTLE_FLAG));
+            }
+            if (castling_rights & WHITE_QS && !((xstm_threats & castling.threat[1]) | (occ & castling.occ[1]))) {
+                moves.emplace_back(GenerateMove(E1, C1, WHITE_KING, CASTLE_FLAG));
+            }
+        } else {
+            if (castling_rights & BLACK_KS && !((xstm_threats & castling.threat[2]) | (occ & castling.occ[2]))) {
+                moves.emplace_back(GenerateMove(E8, G8, BLACK_KING, CASTLE_FLAG));
+            }
+            if (castling_rights & BLACK_QS && !((xstm_threats & castling.threat[3]) | (occ & castling.occ[3]))) {
+                moves.emplace_back(GenerateMove(E8, C8, BLACK_KING, CASTLE_FLAG));
+            }
         }
     }
 }
