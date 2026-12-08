@@ -135,7 +135,7 @@ static inline void initOptions() {
     setOption("SyzygyRootDTZProbe", CheckOption{ true, [](bool sdtz) { syz_dtz = sdtz; } });
     setOption("SyzygyProbeLimit", SpinOption{ 0, 7, 7, [](int spl) { syz_probe_limit = spl; } });
 
-    setOption("EvalFile", StringOption{ "nn-206ba3b20bc6210d-v3.nnue", [](std::string path) {
+    setOption("EvalFile", StringOption{ "nn-098333e7e139bb5c-v3.nnue", [](std::string path) {
         if (path == default_net && loadNNUEFromMemory(gNNUEWeightsData, gNNUEWeightsSize)) {
             std::cout << "info string NNUE eval by " << default_net << std::endl;
         } else {

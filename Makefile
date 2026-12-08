@@ -1,7 +1,7 @@
 CXX ?= g++
 CXXFLAGS=-Wall -MMD -MP -Wno-switch -Isrc -std=c++17 -DSPSA_TUNE
 LDFLAGS=
-EVALFILE=nn-206ba3b20bc6210d-v3.nnue
+EVALFILE=nn-098333e7e139bb5c-v3.nnue
 
 CXXFLAGS += -DEVALFILE='"$(EVALFILE)"'
 
