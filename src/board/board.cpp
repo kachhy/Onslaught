@@ -44,13 +44,13 @@ static castling_info make_default_castling() {
 castling_info generate_castling_info(int king_file, int kingside_rook_file, int queenside_rook_file) {
     castling_info info;
 
-    info.kstart[0] = A1 + king_file;
-    info.kstart[1] = A8 + king_file;
+    info.kstart[0] = (Square)(A1 + king_file);
+    info.kstart[1] = (Square)(A8 + king_file);
 
-    info.rstart[0] = A1 + kingside_rook_file;
-    info.rstart[1] = A1 + queenside_rook_file;
-    info.rstart[2] = A8 + kingside_rook_file;
-    info.rstart[3] = A8 + queenside_rook_file;
+    info.rstart[0] = (Square)(A1 + kingside_rook_file);
+    info.rstart[1] = (Square)(A1 + queenside_rook_file);
+    info.rstart[2] = (Square)(A8 + kingside_rook_file);
+    info.rstart[3] = (Square)(A8 + queenside_rook_file);
 
     // Kingside threat and king occ
     for (int i = king_file; i <= kingside_rook_file; i++) {
@@ -383,13 +383,13 @@ bool Board::loadFEN(const std::string& fen) {
         case 'B': setBit(piece_bb[WHITE_BISHOP], sq); break;
         case 'R': setBit(piece_bb[WHITE_ROOK], sq); break;
         case 'Q': setBit(piece_bb[WHITE_QUEEN], sq); break;
-        case 'K': setBit(piece_bb[WHITE_KING], sq); king_squares[0] = sq; break;
+        case 'K': setBit(piece_bb[WHITE_KING], sq); king_squares[0] = (Square)sq; break;
         case 'p': setBit(piece_bb[BLACK_PAWN], sq); break;
         case 'n': setBit(piece_bb[BLACK_KNIGHT], sq); break;
         case 'b': setBit(piece_bb[BLACK_BISHOP], sq); break;
         case 'r': setBit(piece_bb[BLACK_ROOK], sq); break;
         case 'q': setBit(piece_bb[BLACK_QUEEN], sq); break;
-        case 'k': setBit(piece_bb[BLACK_KING], sq); king_squares[1] = sq; break;
+        case 'k': setBit(piece_bb[BLACK_KING], sq); king_squares[1] = (Square)sq; break;
         default: return false;
         }
 
@@ -415,7 +415,7 @@ bool Board::loadFEN(const std::string& fen) {
             int king_file = -1;
             int rook_files[2] = { -1, -1 };
             for (char ch : castling_str) {
-                if (std::is_lower(ch)) {
+                if (std::islower(ch)) {
                     if (king_file != -1) { assert(king_file == getFile(king_squares[1])); }
                     king_file = getFile(king_squares[1]);
 
@@ -446,8 +446,8 @@ bool Board::loadFEN(const std::string& fen) {
                 }
             }
             
-            if (rook_files[0] == -1) { rook_files[0] = 7 };
-            if (rook_files[1] == -1) { rook_files[1] = 0 };
+            if (rook_files[0] == -1) { rook_files[0] = 7; };
+            if (rook_files[1] == -1) { rook_files[1] = 0; };
             ::castling = generate_castling_info(king_file, rook_files[0], rook_files[1]);
 
         } else for (char ch : castling_str) {

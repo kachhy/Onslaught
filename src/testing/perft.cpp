@@ -1,5 +1,5 @@
 #include "perft.h"
-#include "uci.h"
+#include "uci/uci.h"
 #include <chrono>
 #include <cstdlib>
 #include <iomanip>
