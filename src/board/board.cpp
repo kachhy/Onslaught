@@ -415,6 +415,11 @@ bool Board::loadFEN(const std::string& fen) {
             int king_file = -1;
             int rook_files[2] = { -1, -1 };
             for (char ch : castling_str) {
+                if (ch == 'k' || ch == 'K' || ch == 'q' || ch == 'Q') {
+                    ::castling = make_default_castling();
+                    break;
+                }
+
                 if (std::islower(ch)) {
                     if (king_file != -1) { assert(king_file == getFile(king_squares[1])); }
                     king_file = getFile(king_squares[1]);
@@ -450,14 +455,17 @@ bool Board::loadFEN(const std::string& fen) {
             if (rook_files[1] == -1) { rook_files[1] = 0; };
             ::castling = generate_castling_info(king_file, rook_files[0], rook_files[1]);
 
-        } else for (char ch : castling_str) {
-            switch (ch) {
-            case 'K': castling |= WHITE_KS; break;
-            case 'Q': castling |= WHITE_QS; break;
-            case 'k': castling |= BLACK_KS; break;
-            case 'q': castling |= BLACK_QS; break;
-            default: break;
+        } else {
+            for (char ch : castling_str) {
+                switch (ch) {
+                case 'K': castling |= WHITE_KS; break;
+                case 'Q': castling |= WHITE_QS; break;
+                case 'k': castling |= BLACK_KS; break;
+                case 'q': castling |= BLACK_QS; break;
+                default: break;
+                }
             }
+            ::castling = make_default_castling();
         }
     }
 
