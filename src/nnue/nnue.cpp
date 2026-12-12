@@ -28,7 +28,8 @@ extern Board board;
 std::string nnue_path = "nn-098333e7e139bb5c-v3.nnue"; // Default NNUE
 
 // Network storage
-alignas(64) int16_t network_weights[INPUT_SIZE * NUM_KING_BUCKETS][HIDDEN_SIZE] = {};
+alignas(64) static int16_t network_weights_storage[INPUT_SIZE * NUM_KING_BUCKETS][HIDDEN_SIZE];
+const int16_t (*network_weights)[HIDDEN_SIZE] = network_weights_storage;
 int16_t network_biases[HIDDEN_SIZE] = {};
 alignas(64) int16_t output_weights[NUM_OUTPUT_BUCKETS][2 * HIDDEN_SIZE] = {};
 int16_t output_bias[NUM_OUTPUT_BUCKETS] = {};
@@ -142,7 +143,12 @@ bool loadNNUEFromMemory(const unsigned char* data, size_t size) {
     }
 
     const char* ptr = reinterpret_cast<const char*>(data);
-    std::memcpy(network_weights, ptr, FT_WEIGHT_COUNT * sizeof(int16_t));
+    if (reinterpret_cast<std::uintptr_t>(ptr) % alignof(vepi16) == 0) {
+        network_weights = reinterpret_cast<const int16_t (*)[HIDDEN_SIZE]>(ptr);
+    } else {
+        std::memcpy(network_weights_storage, ptr, FT_WEIGHT_COUNT * sizeof(int16_t));
+        network_weights = network_weights_storage;
+    }
     ptr += FT_WEIGHT_COUNT * sizeof(int16_t);
     std::memcpy(network_biases, ptr, FT_BIAS_COUNT * sizeof(int16_t));
     ptr += FT_BIAS_COUNT * sizeof(int16_t);
@@ -182,9 +188,10 @@ bool loadNNUE(const std::filesystem::path& path) {
 
     in.exceptions(std::ios::badbit);
 
-    if (!readExact(in, network_weights, FT_WEIGHT_COUNT * sizeof(std::int16_t))) {
+    if (!readExact(in, network_weights_storage, FT_WEIGHT_COUNT * sizeof(std::int16_t))) {
         return false;
     }
+    network_weights = network_weights_storage;
     if (!readExact(in, network_biases, FT_BIAS_COUNT * sizeof(std::int16_t))) {
         return false;
     }
