@@ -25,7 +25,7 @@ extern const unsigned int  gNNUEWeightsSize   = 0;
 // Global game board, declared in uci.cpp
 extern Board board;
 
-std::string nnue_path = "nn-098333e7e139bb5c-v3.nnue"; // Default NNUE
+std::string nnue_path = "nn-30557b54a85acd15-v3.nnue"; // Default NNUE
 
 // Network storage
 alignas(64) static int16_t network_weights_storage[INPUT_SIZE * NUM_KING_BUCKETS][HIDDEN_SIZE];
