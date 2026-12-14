@@ -33,7 +33,7 @@ ARCH_FLAGS_avx2   := -march=x86-64 -mpopcnt -mavx2 -mbmi
 ARCH_FLAGS_avx512 := $(ARCH_FLAGS_avx2) -mavx512f -mavx512bw
 
 ifeq ($(MAKECMDGOALS),)
-    MAKECMDGOALS += release
+    MAKECMDGOALS += native
 endif
 
 ifneq ($(filter debug,$(MAKECMDGOALS)),)
