@@ -12,7 +12,7 @@
 class Board;
 
 // Network parameters defined in nnue.cpp
-extern int16_t network_weights[INPUT_SIZE * NUM_KING_BUCKETS][HIDDEN_SIZE];
+extern const int16_t (*network_weights)[HIDDEN_SIZE];
 extern int16_t network_biases[HIDDEN_SIZE];
 extern int16_t output_weights[NUM_OUTPUT_BUCKETS][2 * HIDDEN_SIZE];
 extern int16_t output_bias[NUM_OUTPUT_BUCKETS];
